@@ -120,7 +120,7 @@ cite::before{content:""; width:60px; height:1px; background:var(--muted);}   /* 
 .contact{background:var(--dark); color: #f5f1eb;; border-top:0; padding-bottom:18px;}
 .ctop{display:grid; grid-template-columns:auto 1fr auto; gap:clamp(16px,3vw,36px); align-items:center; padding-bottom:22px; border-bottom:1px solid #6d6862;}
 .cl{padding-right:clamp(16px,3vw,36px); border-right:1px solid #6d6862;}   /* vertical divider after the logo */
-.flogo{height:80px; width:auto; display:block; filter:invert(1) brightness(1.2); mix-blend-mode:screen;} /* light version of the logo on dark */
+.flogo{height:54px; width:auto; display:block; filter:invert(1) brightness(1.2); mix-blend-mode:screen;} /* light version of the logo on dark */
 .ctop h2{font-size:clamp(26px,3vw,34px); margin-bottom:4px;}
 .ctop p{margin:0 0 8px; font-size:13px; opacity:.85;}
 .info{display:flex; flex-wrap:wrap; gap:6px 28px; font-size:13px; opacity:.85;}
@@ -131,13 +131,34 @@ cite::before{content:""; width:60px; height:1px; background:var(--muted);}   /* 
 #sentinel{padding:36px; text-align:center; color:var(--muted); font-size:14px;}
 footer{padding:18px clamp(16px,5vw,72px); background:var(--dark); color:#a79f94; font-size:13px; border-top:1px solid #5a5651;}
 
-/* ---------- PHONES ---------- */
+/* ---------- PHONES / TABLETS ---------- */
 @media (max-width:860px){
-  .row,.svc,.qin,.ctop{grid-template-columns:1fr;}      /* stack everything in one column */
+  html{scroll-padding-top:calc(130px + env(safe-area-inset-top,0px));}
+  .row,.qin,.ctop{grid-template-columns:1fr;}           /* stack the wide rows */
   .row p,.stats{border-left:0; padding-left:0;}
+  .row p{border-top:1px solid var(--line); padding-top:16px;}
+  .stats{border-top:1px solid var(--line); padding-top:18px;}
   .cl{border-right:0; padding-right:0;}
-  nav{width:100%; overflow-x:auto;}                  /* menu becomes its own scrollable row */
-  .hero .photo{width:100%; opacity:.55;}              /* on phones the photo sits behind the text */
+  nav{width:100%; justify-content:space-between; gap:10px; font-size:14px; overflow-x:auto;}  /* menu spread across its own row */
+  /* Hero: text on top, photo underneath fading up into the cream, like the PC version */
+  .hero{flex-direction:column; align-items:stretch; min-height:0;}
+  .hero .wrap{order:1; padding-top:36px;}
+  .hero .photo{order:2; position:relative; width:100%; height:260px; object-position:center;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%); mask-image:linear-gradient(180deg,transparent 0,#000 40%);}
+  .hero p{max-width:none;}
+  /* Services: two cards across */
+  .svc{grid-template-columns:1fr 1fr;}
+  .svc .label{grid-column:1/-1;}
+}
+@media (max-width:600px){
+  .projects{grid-template-columns:1fr 1fr; gap:12px;}   /* two project cards across */
+  .pcard h3{font-size:18px;}
+  .pcard .txt{padding:12px 14px 14px;}
+  .pcard p{font-size:13px;}
+  .svc article{padding:18px 14px;}
+  .svc h3{font-size:19px;}
+  .stats{font-size:11px;}
+  .info{flex-direction:column;}
 }
 </style>
 </head>
@@ -146,7 +167,7 @@ footer{padding:18px clamp(16px,5vw,72px); background:var(--dark); color:#a79f94;
 <!-- ================= HEADER ================= -->
 <header>
   <!-- Your logo, embedded in the file so it always loads -->
-  <a class="logo" href="#top" aria-label="MBP Architecture home"><img src="Images/Logo.jpg" alt="MBP Architecture"></a>
+  <a class="logo" href="#top" aria-label="MBP Architecture home"><img src="Images/Logo Image bigjpg.jpg" alt="MBP Architecture"></a>
   <!-- Menu: data-target names the section the script should scroll to -->
   <nav aria-label="Main">
     <a href="#top" data-target="top">Home</a>
@@ -161,7 +182,7 @@ footer{padding:18px clamp(16px,5vw,72px); background:var(--dark); color:#a79f94;
 <!-- ================= HERO (Home) ================= -->
 <section class="hero">
   <!-- Photo of the project, cropped from your mock-up -->
-  <img class="photo" src="Images/Hero.jpg" alt="MBP Architecture: a modern home with a flat roof, large windows and a landscaped garden">
+  <img class="photo" src="Images/Hero Image Better.jpg" alt="MBP Architecture: a modern home with a flat roof, large windows and a landscaped garden">
   <div class="wrap">
     <h3>ESTABLISHED FAMILY BUSINESS<br><br></h3>
     <h1>Thoughtful design.<br>Built on generations<br>of experience.</h1>
@@ -174,7 +195,7 @@ footer{padding:18px clamp(16px,5vw,72px); background:var(--dark); color:#a79f94;
 <!-- Empty container: the script adds each page here as you scroll -->
 <div id="feed"></div>
 <!-- Invisible marker at the bottom: when it nears the screen, the next page loads -->
-<div id="sentinel" aria-live="polite">Loading more…</div>
+
 </main>
 
 <script>
@@ -207,7 +228,7 @@ const pages = [
         <div>
           <h2>Get in touch</h2>
           <p>Discuss your project with our team. We’d be delighted to hear from you.</p>
-          <div class="info"><span>01189890990</span><span>enquiries@mbparchitecture.co.uk</span><span>Bristol, UK</span></div>
+          <div class="info"><span>01234 567890</span><span>enquiries@mbparchitecture.co.uk</span><span>Bristol, UK</span></div>
         </div>
         <a class="btn" href="mailto:enquiries@mbparchitecture.co.uk">Contact Us →</a>
       </div>
@@ -232,13 +253,12 @@ const icons = [
 // TO ADD A PHOTO: put the image file path as the 4th item, e.g. "Images/harbour-house.jpg"
 // Leave it as "" to keep the line-drawing instead.
 const projectList = [
-  ["Residential Design","New build, Somerset",{w:72,h:74,roof:"gable",win:2},"Images/Project1.jpg"],
-  ["Orchard Studio","Extension, Wiltshire",{w:88,h:100,roof:"mono",win:3},"Images/Project2.jpg"],
-  ["Harbour House","Renovation, Cornwall",{w:56,h:70,roof:"flat",win:1},"Images/Project3.jpg"],
-  ["Mill Lane Extension","Renovation, Cornwall",{w:56,h:70,roof:"flat",win:1},"Images/Project4.jpg"],
-  ["The Weir","Conversion, Bath",{w:72,h:98,roof:"gable",win:2},"Images/Project5.jpg"],
-  ["Glasshouse Kitchen","Commercial, Devon",{w:88,h:70,roof:"mono",win:3},"Images/Project6.jpg"],
-  
+  ["Harbour House","New build, Somerset",{w:72,h:74,roof:"gable",win:2},""],
+  ["Orchard Studio","Extension, Wiltshire",{w:88,h:100,roof:"mono",win:3},""],
+  ["Mill Lane Extension","Renovation, Cornwall",{w:56,h:70,roof:"flat",win:1},""],
+  ["The Weir","Conversion, Bath",{w:72,h:98,roof:"gable",win:2},""],
+  ["Glasshouse Kitchen","Commercial, Devon",{w:88,h:70,roof:"mono",win:3},""],
+  ["Kiln Yard","New build, Bristol",{w:56,h:96,roof:"flat",win:1},""]
 ];
 // Draws a simple line-art building for a card
 function house(b){
@@ -266,9 +286,8 @@ function makeProjects(){
     </div></div>`;
 }
 
-/* ============ SCROLL ENGINE (adds the 4 pages, then stops) ============ */
+/* ============ PAGE LOADER (adds the 4 pages on load) ============ */
 const feed = document.getElementById("feed");          // where pages are added
-const sentinel = document.getElementById("sentinel");  // marker near the bottom
 let nextPage = 0;                                       // index of the next page to add
 
 // Adds ONE page to the bottom of the feed
@@ -281,15 +300,10 @@ function addPage(){
   sec.innerHTML = p.projects ? makeProjects() : p.html; // fill with content
   feed.appendChild(sec);                                // show it
   wireForm(sec);                                        // switch on the contact form if present
-  if(nextPage >= pages.length){                         // that was the last page
-    observer.disconnect();                              // stop watching the scroll
-    sentinel.remove();                                  // remove "Loading more…"
-  }
 }
 
-// Watches the marker; when it is within 600px of the screen, add the next page
-const observer = new IntersectionObserver(e => { if(e[0].isIntersecting) addPage(); }, { rootMargin:"600px" });
-observer.observe(sentinel);
+// Add all four pages straight away, so everything is there as soon as the page opens
+while(nextPage < pages.length) addPage();
 
 // Menu and buttons: load pages until the target exists, then scroll to it
 document.querySelectorAll("[data-target]").forEach(a => {
